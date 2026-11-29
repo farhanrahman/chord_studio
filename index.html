@@ -141,6 +141,7 @@ function mergeImported(existing,incoming){
  return {songs:result,added,skipped,copies};
 }
 function promptImport(incoming){
+ if(songs.length===0){songs=incoming;current=songs[0]?.id??null;editField=null;chosen.clear();undoUngroup=null;render();trackEvent('json_import');return;}
  const dialog=document.createElement('dialog');
  dialog.innerHTML='<form><h2>Import songbook</h2><p>'+incoming.length+' song(s) ready to import. Choose how to handle your current songbook.</p><label><input type="radio" name="mode" value="merge" checked style="width:auto;display:inline"> Merge with existing songs</label><p class="notice">Keep your songs. Identical song IDs and content are skipped; changed songs with matching IDs are imported as separate copies.</p><label><input type="radio" name="mode" value="replace" style="width:auto;display:inline"> Replace current songbook</label><p class="notice">Replace all '+songs.length+' current song(s) with the imported songbook. You can undo this during this session.</p><div class="toolbar"><button type="button" data-cancel>Cancel</button><button type="submit" class="primary">Import songbook</button></div></form>';
  document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
@@ -178,24 +179,42 @@ function openGitHubImport(prefill='',autoLoad=false){
  dialog.showModal();if(autoLoad)form.requestSubmit();
 }
 $('importURL').onclick=()=>openGitHubImport();
-function songbookShareURL(source,base){
- const url=new URL(base);url.search='';url.hash='';url.searchParams.set('songbook',githubImportURL(source));return url.href;
+const sharedSongbookRoot='https://raw.githubusercontent.com/';
+const ownSongbookRoot=sharedSongbookRoot+'farhanrahman/chord_studio/main/songbooks/';
+function compactSongbookSource(raw){
+ if(raw.startsWith(ownSongbookRoot)&&/^[A-Za-z0-9_-]+\.json$/.test(raw.slice(ownSongbookRoot.length)))return '~'+raw.slice(ownSongbookRoot.length,-5);
+ return raw.slice(sharedSongbookRoot.length);
+}
+function expandSongbookSource(short){
+ if(short.startsWith('~')){
+   if(!/^~[A-Za-z0-9_-]+$/.test(short))throw Error('Invalid short songbook link.');
+   return ownSongbookRoot+short.slice(1)+'.json';
+ }
+ return sharedSongbookRoot+short;
+}
+function songbookShareURL(source,base,shorten=false){
+ const url=new URL(base);url.search='';url.hash='';const raw=githubImportURL(source);
+ if(shorten)url.search='?s='+encodeURIComponent(compactSongbookSource(raw)).replace(/%2F/g,'/');
+ else url.searchParams.set('songbook',raw);
+ return url.href;
 }
 $('shareSongbook').onclick=()=>{
  const dialog=document.createElement('dialog');
- dialog.innerHTML='<form><h2>Share songbook link</h2><label>Public GitHub songbook URL<input type="url" name="source" required></label><p class="notice">The link loads a remote backup, not your unsaved local edits. Recipients choose Merge or Replace.</p><label>Shareable Chord Studio link<input name="link" readonly></label><p role="status"></p><div class="toolbar"><button type="button" data-close>Close</button><button type="submit" class="primary">Generate link</button><button type="button" data-copy disabled>Copy link</button></div></form>';
+ dialog.innerHTML='<form><h2>Share songbook link</h2><label>Public GitHub songbook URL<input type="url" name="source" required></label><p class="notice">The link loads a remote backup, not your unsaved local edits. Recipients with existing songs choose Merge or Replace; empty songbooks import directly.</p><label>Shareable Chord Studio link<input name="link" readonly></label><p role="status"></p><div class="toolbar"><button type="button" data-close>Close</button><button type="submit" class="primary">Generate link</button><button type="button" data-shorten>Shorten URL</button><button type="button" data-copy disabled>Copy link</button></div></form>';
  document.body.append(dialog);dialog.onclose=()=>dialog.remove();const form=dialog.querySelector('form'),status=form.querySelector('[role=status]'),copy=form.querySelector('[data-copy]');
  form.elements.source.value='https://raw.githubusercontent.com/farhanrahman/chord_studio/main/songbooks/songbook.json';
  form.querySelector('[data-close]').onclick=()=>dialog.close();
  form.elements.source.oninput=()=>{form.elements.link.value='';copy.disabled=true;status.textContent='';};
- form.onsubmit=e=>{e.preventDefault();try{form.elements.link.value=songbookShareURL(form.elements.source.value,location.href);copy.disabled=false;status.textContent='Link ready to share.';}catch(err){status.textContent=err.message;}};
+ const generate=shorten=>{try{form.elements.link.value=songbookShareURL(form.elements.source.value,location.href,shorten);copy.disabled=false;status.textContent=shorten?'Short link ready to share.':'Link ready to share.';}catch(err){form.elements.link.value='';copy.disabled=true;status.textContent=err.message;}};
+ form.onsubmit=e=>{e.preventDefault();generate(false);};
+ form.querySelector('[data-shorten]').onclick=()=>generate(true);
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(form.elements.link.value);status.textContent='Link copied.';}catch{form.elements.link.select();status.textContent='Copy the selected link manually.';}};
  dialog.showModal();
 };
 function loadSharedSongbook(){
- const url=new URL(location.href),source=url.searchParams.get('songbook');if(source===null)return;
- url.searchParams.delete('songbook');try{history.replaceState(history.state,'',url.href);}catch{}
- openGitHubImport(source,true);
+ const url=new URL(location.href),full=url.searchParams.get('songbook'),short=url.searchParams.get('s');if(full===null&&short===null)return;
+ url.searchParams.delete('songbook');url.searchParams.delete('s');try{history.replaceState(history.state,'',url.href);}catch{}
+ try{openGitHubImport(githubImportURL(full!==null?full:expandSongbookSource(short)),true);}catch(err){alert(err.message||'Invalid shared songbook link.');}
 }
 
 function chord(c){return c.replace(/^NC$/i,'n').replace(/♭/g,'b').replace(/♯/g,'#').replace(/^([A-G][b#]?)maj/i,'$1^').replace(/^([A-G][b#]?)(?:min|m)(?!aj)/,'$1-').replace(/^([A-G][b#]?)dim/,'$1o').replace(/^([A-G][b#]?)ø/,'$1h').replace(/sus4|su4/g,'sus')}
