@@ -20,18 +20,6 @@
             "Bbm",
             "Ab",
             "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
             "Bbm"
           ]
         },
@@ -94,18 +82,6 @@
             "Bbm",
             "Ab",
             "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
-            "Bbm",
-            "Ab",
-            "Ebm",
             "Bbm"
           ]
         }
@@ -121,7 +97,7 @@
               "id": "4zjo81ly04o",
               "ref": "4d4ved7ws1d",
               "label": "Head",
-              "repeat": 1
+              "repeat": 4
             },
             {
               "id": "28pybf4khfc",
@@ -147,7 +123,7 @@
           "id": "d7p89cggzhk",
           "ref": "wh3zmv78cj",
           "label": "Outro",
-          "repeat": 2
+          "repeat": 8
         }
       ],
       "order": [
@@ -157,19 +133,14 @@
           "label": "Head"
         },
         {
-          "id": "28pybf4khfc",
-          "ref": "ahar15ylo5f",
-          "label": ""
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
         },
         {
-          "id": "1o0hvv3h1w",
-          "ref": "s8naobrkgv",
-          "label": ""
-        },
-        {
-          "id": "cwk87o1kut7",
-          "ref": "v62q07r96ga",
-          "label": ""
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
         },
         {
           "id": "4zjo81ly04o",
@@ -190,6 +161,71 @@
           "id": "cwk87o1kut7",
           "ref": "v62q07r96ga",
           "label": ""
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "28pybf4khfc",
+          "ref": "ahar15ylo5f",
+          "label": ""
+        },
+        {
+          "id": "1o0hvv3h1w",
+          "ref": "s8naobrkgv",
+          "label": ""
+        },
+        {
+          "id": "cwk87o1kut7",
+          "ref": "v62q07r96ga",
+          "label": ""
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
         },
         {
           "id": "d7p89cggzhk",
@@ -224,13 +260,13 @@
           "id": "qpe5vh6kkid",
           "name": "Intro",
           "bars": [
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D"
           ]
         },
@@ -238,13 +274,13 @@
           "id": "ckb299dn3x4",
           "name": "Verse",
           "bars": [
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D"
           ]
         },
@@ -252,11 +288,11 @@
           "id": "f91ox4sregl",
           "name": "Chorus",
           "bars": [
-            "E D",
+            "E7 D",
             "C C B NC",
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D"
           ]
         },
@@ -264,9 +300,9 @@
           "id": "1qtkiyxevhc",
           "name": "Solo",
           "bars": [
-            "E",
+            "E7",
             "D",
-            "E",
+            "E7",
             "D"
           ]
         }
