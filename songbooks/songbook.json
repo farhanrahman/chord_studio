@@ -458,6 +458,268 @@
           "repeat": 4
         }
       ]
+    },
+    {
+      "id": "l5ybpouk4oq",
+      "title": "Weak",
+      "artist": "Skunk Anansie",
+      "composer": "Dyer Deborah Anne",
+      "key": "Emin",
+      "style": "Rock",
+      "meter": "44",
+      "tempo": "95",
+      "cols": 4,
+      "selected": true,
+      "defs": [
+        {
+          "id": "tdwrkbb8t9l",
+          "name": "Intro",
+          "bars": [
+            "Em D",
+            "C",
+            "Em D",
+            "C"
+          ]
+        },
+        {
+          "id": "vvjfnhxibt",
+          "name": "Verse",
+          "bars": [
+            "Em D",
+            "C",
+            "Em D",
+            "C"
+          ]
+        },
+        {
+          "id": "qd4hsct3pq",
+          "name": "Chorus",
+          "bars": [
+            "Em D",
+            "C",
+            "Em D",
+            "C"
+          ]
+        },
+        {
+          "id": "yf7cp1kcls9",
+          "name": "Bridge",
+          "bars": [
+            "G",
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "id": "0a3vbhdacztt",
+          "name": "Bridge Break",
+          "bars": [
+            "D"
+          ]
+        },
+        {
+          "id": "jg0cnb238i",
+          "name": "Outro",
+          "bars": [
+            "Em D",
+            "D C A G",
+            "Em D",
+            "D C A G"
+          ]
+        },
+        {
+          "id": "god4kleegl",
+          "name": "Outro Finish",
+          "bars": [
+            "Em D",
+            "C"
+          ]
+        }
+      ],
+      "order": [
+        {
+          "id": "tnolcrw1wpi",
+          "ref": "tdwrkbb8t9l",
+          "label": ""
+        },
+        {
+          "id": "tnolcrw1wpi",
+          "ref": "tdwrkbb8t9l",
+          "label": ""
+        },
+        {
+          "id": "n6a6afqm15m",
+          "ref": "vvjfnhxibt",
+          "label": ""
+        },
+        {
+          "id": "n6a6afqm15m",
+          "ref": "vvjfnhxibt",
+          "label": ""
+        },
+        {
+          "id": "25htm1mwut7",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "25htm1mwut7",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "n6a6afqm15m",
+          "ref": "vvjfnhxibt",
+          "label": ""
+        },
+        {
+          "id": "n6a6afqm15m",
+          "ref": "vvjfnhxibt",
+          "label": ""
+        },
+        {
+          "id": "25htm1mwut7",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "25htm1mwut7",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "eqz2k6i8spq",
+          "ref": "yf7cp1kcls9",
+          "label": ""
+        },
+        {
+          "id": "eqz2k6i8spq",
+          "ref": "yf7cp1kcls9",
+          "label": ""
+        },
+        {
+          "id": "eqz2k6i8spq",
+          "ref": "yf7cp1kcls9",
+          "label": ""
+        },
+        {
+          "id": "i0r62m4egqh",
+          "ref": "0a3vbhdacztt",
+          "label": ""
+        },
+        {
+          "id": "dfjhg16wnca",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "dfjhg16wnca",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "dfjhg16wnca",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "dfjhg16wnca",
+          "ref": "qd4hsct3pq",
+          "label": ""
+        },
+        {
+          "id": "vkz3f6klao",
+          "ref": "jg0cnb238i",
+          "label": ""
+        },
+        {
+          "id": "vkz3f6klao",
+          "ref": "jg0cnb238i",
+          "label": ""
+        },
+        {
+          "id": "vkz3f6klao",
+          "ref": "jg0cnb238i",
+          "label": ""
+        },
+        {
+          "id": "7nbbugo2foc",
+          "ref": "god4kleegl",
+          "label": ""
+        }
+      ],
+      "tree": [
+        {
+          "id": "tnolcrw1wpi",
+          "ref": "tdwrkbb8t9l",
+          "label": "",
+          "repeat": 2
+        },
+        {
+          "id": "7deyf52qdnf",
+          "name": "Section A",
+          "repeat": 2,
+          "children": [
+            {
+              "id": "n6a6afqm15m",
+              "ref": "vvjfnhxibt",
+              "label": "",
+              "repeat": 2
+            },
+            {
+              "id": "25htm1mwut7",
+              "ref": "qd4hsct3pq",
+              "label": "",
+              "repeat": 2
+            }
+          ]
+        },
+        {
+          "id": "ry6jq3vsbia",
+          "name": "Bridge",
+          "repeat": 1,
+          "children": [
+            {
+              "id": "eqz2k6i8spq",
+              "ref": "yf7cp1kcls9",
+              "label": "",
+              "repeat": 3
+            },
+            {
+              "id": "i0r62m4egqh",
+              "ref": "0a3vbhdacztt",
+              "label": "",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "n9ssq0sba7",
+          "name": "Section B",
+          "repeat": 1,
+          "children": [
+            {
+              "id": "dfjhg16wnca",
+              "ref": "qd4hsct3pq",
+              "label": "",
+              "repeat": 4
+            },
+            {
+              "id": "vkz3f6klao",
+              "ref": "jg0cnb238i",
+              "label": "",
+              "repeat": 3
+            },
+            {
+              "id": "7nbbugo2foc",
+              "ref": "god4kleegl",
+              "label": "",
+              "repeat": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }
