@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chord Studio</title><meta name="chord-studio-build" content="2026.11.29.10"><script>try{const p=localStorage.getItem("chordstudio-theme");document.documentElement.dataset.theme=p==="dark"||((p!=="light")&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch{}</script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chord Studio</title><meta name="chord-studio-build" content="2026.11.29.11"><script>try{const p=localStorage.getItem("chordstudio-theme");document.documentElement.dataset.theme=p==="dark"||((p!=="light")&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch{}</script><style>
 .chart-meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.chart-meta>span{display:flex;gap:6px;align-items:baseline;border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-weight:600}.chart-meta small{font-size:11px;font-weight:400}.chart-artist{color:var(--muted)}.chart-repeat-group{border:1px solid var(--group-border);border-radius:8px;margin:12px 0;overflow:visible}.chart-group-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--active);border-radius:7px 7px 0 0;padding:9px 10px;font-weight:700;break-after:avoid}.chart-group-count,.section-repeat-count{display:inline-block;border:1px solid var(--active-border);border-radius:5px;padding:2px 6px;background:var(--active);color:var(--ink);font-size:12px;font-weight:700}.chart-group-body{padding:4px 8px}.chart-group-end{border-top:1px solid var(--group-border);padding:6px 10px;text-align:right;font-weight:600;font-size:12px;break-before:avoid}.chart-section{border:1px solid var(--border);border-radius:6px;margin:8px 0;padding:6px}.chart .chart-section-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;background:var(--group);border-radius:4px;padding:6px;margin:0 0 6px;font-size:14px;break-after:avoid}.chart-section-details{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.chart-bar-count{color:var(--muted);font-weight:500;font-size:12px}.chart-section .printrow{gap:3px}.chart-section .bar{min-width:0;overflow-wrap:anywhere}.meta>label{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:7px;font-weight:600}.sectionhead>label:not(.groupcheck){font-weight:600}.sectionhead input,.sectionhead select{border-color:var(--active-border)}@media print{.chart-repeat-group,.chart-section{border-color:#bbb;border-radius:0;overflow:visible}.chart-group-heading,.chart .chart-section-heading,.chart-group-count,.section-repeat-count{background:#fff!important;color:#000!important;border-color:#888}.chart-group-heading,.chart .chart-section-heading{padding:3px 5px}.chart-group-body{padding:0 4px}.chart-section{padding:3px;margin:5px 0}.chart-meta>span{border-color:#bbb}.chart-meta{margin-bottom:6px}.chart-group-end{border-color:#bbb}}
 .section-repeat-count{font-weight:700;color:var(--ink)}.chart-repeat-group .chart-repeat-group{border-left:2px solid var(--barline);padding-left:10px;margin-left:4px}.chart-repeat-group>.repeatlabel{margin-bottom:6px}
 .song-mode-toolbar{align-items:center}.song-mode-toolbar button[aria-pressed="true"]{background:var(--active);border-color:var(--active-border);font-weight:600}#editingPanel[hidden],#previewArea[hidden],.edit-only[hidden]{display:none!important}#previewArea .printrow{gap:5px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))!important}#previewArea .chart{border-radius:8px;border:1px solid var(--border)}
@@ -324,8 +324,17 @@ function packIrealRows(sections,resolve,compact=false){
  }
  flush();return rows;
 }
+function irealForm(s,plan=irealCompactPlan){
+ const first=s.tree[0],tail=s.tree.slice(1);
+ if(first?.children?.length&&Number.isInteger(first.repeat)&&first.repeat>1&&first.repeat<=30&&tail.length&&tail.every(n=>!n.children&&/^(outro|coda|tag)$/i.test((n.label||s.defs.find(d=>d.id===n.ref)?.name||'').trim()))){
+   const main=plan({...s,tree:first.children}),outro=plan({...s,tree:tail});
+   if(main.length&&outro.length&&main.some(g=>g.times>1))return {groups:[...main,...outro.map((g,i)=>({...g,coda:i===0}))],playerRepeats:first.repeat};
+ }
+ return {groups:plan(s),playerRepeats:1};
+}
 function irealMusic(s){
- const sections=irealCompactPlan(s).flatMap(g=>g.items.map((o,i)=>({o,open:g.times>1&&i===0,close:g.times>1&&i===g.items.length-1,times:g.times})));
+ const {groups,playerRepeats}=irealForm(s);
+ const sections=groups.flatMap(g=>g.items.map((o,i)=>({o,open:g.times>1&&i===0,close:g.times>1&&i===g.items.length-1,times:g.times,coda:!!g.coda&&i===0})));
  const resolve=o=>def(s,o).bars.map(b=>b.trim().split(/\s+/).map(chord));
  let rows=packIrealRows(sections,resolve),compact=rows.length>12;
  if(compact)rows=packIrealRows(sections,resolve,true);
@@ -347,6 +356,7 @@ function irealMusic(s){
      const {sec,begin,end}=b,final=ri===rows.length-1&&j===r.length-1;
      if(begin&&sec.open)music+='{';else if(!previousClosed)music+=ri===0&&j===0?'[':'|';
      previousClosed=false;
+     if(begin&&sec.coda)music+='Q';
      if(begin){const name=(sec.o.label||def(s,sec.o).name).replace(/[<>=]/g,'').slice(0,40);music+='<*74'+name+'>';}
      const cells=Array(b.w).fill(' ');b.cs.forEach((c,k)=>cells[Math.floor(k*b.w/b.cs.length)]=c);
      music+=cells.map((cell,k)=>cell+(k+1<cells.length&&cell.trim()&&cells[k+1].trim()?',':'')).join('');
@@ -354,12 +364,12 @@ function irealMusic(s){
      if(end&&sec.close){music+='}';previousClosed=true;}else if(final){music+='Z';previousClosed=true;}
      if(j===r.length-1&&r.padding&&!final){if(!previousClosed){music+=']';previousClosed=true;}music+=' '.repeat(r.padding);}
    });
- });return {music,rows:rows.length};
+ });return {music,rows:rows.length,playerRepeats};
 }
 // Native iReal export: 50-character symmetric permutation, with the final short block left intact.
 function nativeScramble(text){let result='';while(text.length>50){let block=text.slice(0,50);text=text.slice(50);if(text.length>1){let a=block.split('');for(let i=0;i<24;i++)if(i<5||i>=10){let j=49-i;[a[i],a[j]]=[a[j],a[i]];}block=a.join('');}result+=block;}return result+text;}
 function nativeMusic(music){return '1r34LbKcu7'+nativeScramble(music);}
-function exportIreal(ss){if(!ss.length)return alert('Select songs first');if(ss.some(s=>!s.key||!s.order.length||s.order.some(o=>def(s,o).bars.some(b=>!b.trim()))))return alert('Please enter a key and fill every bar (NC for no chord) before exporting.');let clean=x=>String(x??'').replace(/=/g,'-'),entries=[];try{for(let s of ss){let {music}=irealMusic(s);let bpm=Number(s.tempo)||0;let legacy=[s.title,s.composer||s.artist,s.style,chord(s.key),'n',music].map(clean).join('=');let native=[s.title,s.composer||s.artist,'',s.style,chord(s.key),'',nativeMusic(music),'',bpm,1].map(clean).join('=');entries.push({title:s.title,bpm,legacy,native});}}catch(e){return alert(e.message)}let payload=entries.map(e=>e.native).join('===')+(entries.length>1?'===Chord Studio':'');trackEvent("ireal_export_requested");window.location.href='irealb://'+encodeURIComponent(payload);}
+function exportIreal(ss){if(!ss.length)return alert('Select songs first');if(ss.some(s=>!s.key||!s.order.length||s.order.some(o=>def(s,o).bars.some(b=>!b.trim()))))return alert('Please enter a key and fill every bar (NC for no chord) before exporting.');let clean=x=>String(x??'').replace(/=/g,'-'),entries=[];try{for(let s of ss){let {music,playerRepeats}=irealMusic(s);let bpm=Number(s.tempo)||0;let legacy=[s.title,s.composer||s.artist,s.style,chord(s.key),'n',music].map(clean).join('=');let native=[s.title,s.composer||s.artist,'',s.style,chord(s.key),'',nativeMusic(music),'',bpm,playerRepeats].map(clean).join('=');entries.push({title:s.title,bpm,legacy,native});}}catch(e){return alert(e.message)}let payload=entries.map(e=>e.native).join('===')+(entries.length>1?'===Chord Studio':'');trackEvent("ireal_export_requested");window.location.href='irealb://'+encodeURIComponent(payload);}
 
 
 
