@@ -123,7 +123,8 @@
           "id": "d7p89cggzhk",
           "ref": "wh3zmv78cj",
           "label": "Outro",
-          "repeat": 8
+          "repeat": 8,
+          "coda": true
         }
       ],
       "order": [
