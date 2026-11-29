@@ -88,7 +88,7 @@ let music='T'+(s.meter==='128'?'12':s.meter), previousClosed=false;
 rows.forEach(({r,sec,first,last},ri)=>{if(ri>0&&first)music+='YY';r.forEach((b,j)=>{let begin=j===0&&first,end=j===r.length-1&&last,final=ri===rows.length-1&&j===r.length-1;
 if(begin&&sec.open)music+='{';else if(!previousClosed)music+=ri===0&&j===0?'[':'|';previousClosed=false;
 if(begin){let name=(sec.o.label||def(s,sec.o).name).replace(/[<>=]/g,'').slice(0,40);music+='<*74'+name+'>';}
-let cells=Array(b.w).fill(' ');b.cs.forEach((c,k)=>cells[Math.floor(k*b.w/b.cs.length)]=c);if(end&&sec.close&&sec.times>2)cells[cells.length-1]+='<'+sec.times+'x>';music+=cells.join('');
+let cells=Array(b.w).fill(' ');b.cs.forEach((c,k)=>cells[Math.floor(k*b.w/b.cs.length)]=c);if(end&&sec.close&&sec.times>2)cells[cells.length-1]+='<'+sec.times+'x>';music+=cells.map((cell,k)=>cell+(k+1<cells.length&&cell.trim()&&cells[k+1].trim()?',':'')).join('');
 if(end&&sec.close){music+='}';previousClosed=true;}else if(final){music+='Z';previousClosed=true;}if(j===r.length-1&&r.padding&&!final){if(!previousClosed){music+=']';previousClosed=true;}music+=' '.repeat(r.padding);}
 });});return {music,rows:rows.length};}
 // Native iReal export: 50-character symmetric permutation, with the final short block left intact.
