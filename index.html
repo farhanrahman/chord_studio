@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chord Studio</title><meta name="chord-studio-build" content="2026.11.29.7"><script>try{const p=localStorage.getItem("chordstudio-theme");document.documentElement.dataset.theme=p==="dark"||((p!=="light")&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch{}</script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chord Studio</title><meta name="chord-studio-build" content="2026.11.29.8"><script>try{const p=localStorage.getItem("chordstudio-theme");document.documentElement.dataset.theme=p==="dark"||((p!=="light")&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch{}</script><style>
 .song-mode-toolbar{align-items:center}.song-mode-toolbar button[aria-pressed="true"]{background:var(--active);border-color:var(--active-border);font-weight:600}#editingPanel[hidden],#previewArea[hidden],.edit-only[hidden]{display:none!important}#previewArea .printrow{gap:5px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))!important}#previewArea .chart{border-radius:8px;border:1px solid var(--border)}
 html[data-theme=dark]{--update-bg:#202b27;--update-fg:#e8efe9}@media print{#appUpdateBanner{display:none!important}}
 *{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#202522;font:15px system-ui}header{background:#18372e;color:white;padding:20px 28px;display:flex;justify-content:space-between;align-items:center}h1,h2,h3,p{margin:0 0 12px}header h1{margin:0;font-size:24px}small{color:#64716a}main{display:grid;grid-template-columns:250px 1fr;min-height:90vh}aside{padding:20px;border-right:1px solid #ddd;background:white}article{padding:24px;max-width:1200px;width:100%}button,input,select{font:inherit;border:1px solid #cbd2cb;border-radius:6px;padding:8px;background:white;color:inherit}button{cursor:pointer}button:hover{background:#e2ebe4}button.primary{background:#245b46;color:white;border:0}button.danger{color:#a33} .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.song{padding:10px;border:1px solid #ddd;border-radius:7px;margin:8px 0}.song.active{background:#e2eee5;border-color:#6b9981}.song a{cursor:pointer;font-weight:600}.meta{display:flex;gap:12px;flex-wrap:wrap}.meta label{flex:1;min-width:110px}label input, label select{display:block;width:100%;margin-top:4px}.section{background:white;border:1px solid #ddd;border-radius:8px;padding:14px;margin:14px 0}.sectionhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sectionhead input{max-width:180px}.sectionhead input[type=number]{width:70px}.bars{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:5px}.bar{border-left:2px solid #344139;border-bottom:1px solid #d9ddd8;padding:4px 6px;min-height:54px}.bar input{width:100%;border:0;padding:6px 0;font-weight:600;font-size:17px;background:transparent}.bar small{font-size:10px}.chart{background:white;padding:20px;margin:14px 0}.chart .bar{min-height:40px;font-size:17px;font-weight:600}.chart .bar small{display:block;font-weight:400}.chart h3{font-size:13px;margin:12px 0 4px}.printonly{display:none}.notice{font-size:13px;color:#64716a;margin:8px 0} @media(max-width:700px){main{display:block}aside{border-right:0}article{padding:12px}.bar input{font-size:14px}}@media print{@page{size:A4;margin:12mm}body{background:white}header,main{display:none!important}.printonly{display:block}.chart{padding:0;margin:0;break-before:page}.chart:first-child{break-before:auto}.chart h2{font-size:23px}.chart h3{break-after:avoid}.chart .bars{display:block}.chart .printrow{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);break-inside:avoid}.chart .bar{min-height:32px;font-size:14px}.chart h3{margin:7px 0 3px}.chart .bar small{font-size:9px}}
@@ -277,22 +277,53 @@ function irealCompactPlan(s,resolve=def){
  }
  return plan(s.tree);
 }
+function packIrealRows(sections,resolve,compact=false){
+ const rows=[];let row=[],used=0;
+ const flush=()=>{if(row.length)rows.push(row);row=[];used=0;};
+ for(const sec of sections){
+   if(!compact)flush();
+   const bars=resolve(sec.o);
+   for(let i=0;i<bars.length;i++){
+     const cs=bars[i];if(cs.length>4)throw Error('iReal export supports up to four chords per bar.');
+     const w=cs.length===1?2:4;
+     if(used+w>16)flush();
+     row.push({cs,w,sec,begin:i===0,end:i===bars.length-1});used+=w;
+   }
+ }
+ flush();return rows;
+}
 function irealMusic(s){
-let groups=irealCompactPlan(s), sections=groups.flatMap(g=>g.items.map((o,i)=>({o,open:g.times>1&&i===0,close:g.times>1&&i===g.items.length-1,times:g.times}))), rows=[];
-// Each section starts on a fresh system. Fit up to eight simple measures in a 16-cell row.
-for(let sec of sections){let bars=def(s,sec.o).bars.map(b=>b.trim().split(/\s+/).map(chord)), local=[];let row=[],used=0;
-for(let cs of bars){if(cs.length>4)throw Error('iReal export supports up to four chords per bar.');let w=cs.length===1?2:4;if(used+w>16){local.push(row);row=[];used=0}row.push({cs,w});used+=w}if(row.length)local.push(row);
-// Fill each system by widening single-chord measures; preserve equal chord spacing in multi-chord bars.
-for(let r of local){let spare=16-r.reduce((n,b)=>n+b.w,0);while(spare){let candidates=r.filter(b=>b.cs.length===1);if(!candidates.length)candidates=r.filter(b=>b.cs.length===2&&spare>=2);if(!candidates.length)break;for(let b of candidates){let step=b.cs.length===2?2:1;if(spare<step)break;b.w+=step;spare-=step}}if(spare){r.padding=spare;}}
-local.forEach((r,i)=>rows.push({r,sec,first:i===0,last:i===local.length-1}));}
-if(rows.length>12)throw Error('Compact chart needs '+rows.length+' systems; iReal Pro supports 12. Add more repeat groups or shorten the written arrangement. No split files were created.');
-let music='T'+(s.meter==='128'?'12':s.meter), previousClosed=false;
-rows.forEach(({r,sec,first,last},ri)=>{if(ri>0&&first)music+='YY';r.forEach((b,j)=>{let begin=j===0&&first,end=j===r.length-1&&last,final=ri===rows.length-1&&j===r.length-1;
-if(begin&&sec.open)music+='{';else if(!previousClosed)music+=ri===0&&j===0?'[':'|';previousClosed=false;
-if(begin){let name=(sec.o.label||def(s,sec.o).name).replace(/[<>=]/g,'').slice(0,40);music+='<*74'+name+'>';}
-let cells=Array(b.w).fill(' ');b.cs.forEach((c,k)=>cells[Math.floor(k*b.w/b.cs.length)]=c);if(end&&sec.close&&sec.times>2)cells[cells.length-1]+='<'+sec.times+'x>';music+=cells.map((cell,k)=>cell+(k+1<cells.length&&cell.trim()&&cells[k+1].trim()?',':'')).join('');
-if(end&&sec.close){music+='}';previousClosed=true;}else if(final){music+='Z';previousClosed=true;}if(j===r.length-1&&r.padding&&!final){if(!previousClosed){music+=']';previousClosed=true;}music+=' '.repeat(r.padding);}
-});});return {music,rows:rows.length};}
+ const sections=irealCompactPlan(s).flatMap(g=>g.items.map((o,i)=>({o,open:g.times>1&&i===0,close:g.times>1&&i===g.items.length-1,times:g.times})));
+ const resolve=o=>def(s,o).bars.map(b=>b.trim().split(/\s+/).map(chord));
+ let rows=packIrealRows(sections,resolve),compact=rows.length>12;
+ if(compact)rows=packIrealRows(sections,resolve,true);
+ if(rows.length>12)throw Error('Compact chart needs '+rows.length+' systems; iReal Pro supports 12. The arrangement cannot fit without further compression. No split files were created.');
+ for(const r of rows){
+   let spare=16-r.reduce((n,b)=>n+b.w,0);
+   while(spare){
+     let candidates=r.filter(b=>b.cs.length===1);
+     if(!candidates.length)candidates=r.filter(b=>b.cs.length===2&&spare>=2);
+     if(!candidates.length)break;
+     for(const b of candidates){let step=b.cs.length===2?2:1;if(spare<step)break;b.w+=step;spare-=step;}
+   }
+   r.padding=spare;
+ }
+ let music='T'+(s.meter==='128'?'12':s.meter),previousClosed=false;
+ rows.forEach((r,ri)=>{
+   if(!compact&&ri>0&&r[0].begin)music+='YY';
+   r.forEach((b,j)=>{
+     const {sec,begin,end}=b,final=ri===rows.length-1&&j===r.length-1;
+     if(begin&&sec.open)music+='{';else if(!previousClosed)music+=ri===0&&j===0?'[':'|';
+     previousClosed=false;
+     if(begin){const name=(sec.o.label||def(s,sec.o).name).replace(/[<>=]/g,'').slice(0,40);music+='<*74'+name+'>';}
+     const cells=Array(b.w).fill(' ');b.cs.forEach((c,k)=>cells[Math.floor(k*b.w/b.cs.length)]=c);
+     music+=cells.map((cell,k)=>cell+(k+1<cells.length&&cell.trim()&&cells[k+1].trim()?',':'')).join('');
+     if(end&&sec.close&&sec.times>2)music+='<'+sec.times+'x>';
+     if(end&&sec.close){music+='}';previousClosed=true;}else if(final){music+='Z';previousClosed=true;}
+     if(j===r.length-1&&r.padding&&!final){if(!previousClosed){music+=']';previousClosed=true;}music+=' '.repeat(r.padding);}
+   });
+ });return {music,rows:rows.length};
+}
 // Native iReal export: 50-character symmetric permutation, with the final short block left intact.
 function nativeScramble(text){let result='';while(text.length>50){let block=text.slice(0,50);text=text.slice(50);if(text.length>1){let a=block.split('');for(let i=0;i<24;i++)if(i<5||i>=10){let j=49-i;[a[i],a[j]]=[a[j],a[i]];}block=a.join('');}result+=block;}return result+text;}
 function nativeMusic(music){return '1r34LbKcu7'+nativeScramble(music);}
