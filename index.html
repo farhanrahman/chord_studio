@@ -81,7 +81,7 @@ let groups=compactPlan(s), sections=groups.flatMap(g=>g.items.map((o,i)=>({o,ope
 for(let sec of sections){let bars=def(s,sec.o).bars.map(b=>b.trim().split(/\s+/).map(chord)), local=[];let row=[],used=0;
 for(let cs of bars){if(cs.length>4)throw Error('iReal export supports up to four chords per bar.');let w=cs.length===1?2:4;if(used+w>16){local.push(row);row=[];used=0}row.push({cs,w});used+=w}if(row.length)local.push(row);
 // Fill each system by widening single-chord measures; preserve equal chord spacing in multi-chord bars.
-for(let r of local){let spare=16-r.reduce((n,b)=>n+b.w,0);while(spare){let candidates=r.filter(b=>b.cs.length===1);if(!candidates.length)break;for(let b of candidates){if(!spare)break;b.w++;spare--}}if(spare)throw Error('Cannot fit a section row with only multi-chord bars; adjust the section layout.');}
+for(let r of local){let spare=16-r.reduce((n,b)=>n+b.w,0);while(spare){let candidates=r.filter(b=>b.cs.length===1);if(!candidates.length)candidates=r.filter(b=>b.cs.length===2&&spare>=2);if(!candidates.length)break;for(let b of candidates){let step=b.cs.length===2?2:1;if(spare<step)break;b.w+=step;spare-=step}}if(spare){r.padding=spare;}}
 local.forEach((r,i)=>rows.push({r,sec,first:i===0,last:i===local.length-1}));}
 if(rows.length>12)throw Error('Compact chart needs '+rows.length+' systems; iReal Pro supports 12. Add more repeat groups or shorten the written arrangement. No split files were created.');
 let music='T'+(s.meter==='128'?'12':s.meter), previousClosed=false;
@@ -89,7 +89,7 @@ rows.forEach(({r,sec,first,last},ri)=>{if(ri>0&&first)music+='YY';r.forEach((b,j
 if(begin&&sec.open)music+='{';else if(!previousClosed)music+=ri===0&&j===0?'[':'|';previousClosed=false;
 if(begin){let name=(sec.o.label||def(s,sec.o).name).replace(/[<>=]/g,'').slice(0,40);music+='<*74'+name+'>';}
 let cells=Array(b.w).fill(' ');b.cs.forEach((c,k)=>cells[Math.floor(k*b.w/b.cs.length)]=c);if(end&&sec.close&&sec.times>2)cells[cells.length-1]+='<'+sec.times+'x>';music+=cells.join('');
-if(end&&sec.close){music+='}';previousClosed=true;}else if(final){music+='Z';previousClosed=true;}
+if(end&&sec.close){music+='}';previousClosed=true;}else if(final){music+='Z';previousClosed=true;}if(j===r.length-1&&r.padding&&!final){if(!previousClosed){music+=']';previousClosed=true;}music+=' '.repeat(r.padding);}
 });});return {music,rows:rows.length};}
 // Native iReal export: 50-character symmetric permutation, with the final short block left intact.
 function nativeScramble(text){let result='';while(text.length>50){let block=text.slice(0,50);text=text.slice(50);if(text.length>1){let a=block.split('');for(let i=0;i<24;i++)if(i<5||i>=10){let j=49-i;[a[i],a[j]]=[a[j],a[i]];}block=a.join('');}result+=block;}return result+text;}
