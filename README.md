@@ -1,158 +1,181 @@
 # Chord Studio
 
-A standalone, browser-based chord chart editor and songbook manager for rehearsals, live performance and iReal Pro exchange.
+A lightweight, browser-based chord chart editor, songbook manager and performance reference for rehearsals, gigs and iReal Pro exchange.
 
-**Live app:** [Open Chord Studio](https://farhanrahman.github.io/chord_studio/)
+**[Open Chord Studio](https://farhanrahman.github.io/chord_studio/)** · [Shared songbook](https://farhanrahman.github.io/chord_studio/?s=~songbook) (replaces local songs on import)
+
+Documented application build: `2026.11.29.15`.
 
 ## Getting started
 
-1. Open the [hosted application](https://farhanrahman.github.io/chord_studio/) or open `index.html` locally in a modern browser.
-2. Select the preloaded song or click **+ New song**.
-3. Edit the song metadata, arrangement and chords.
-4. Use **Toggle chart preview** to inspect the chart before exporting.
+1. Open the hosted application or open `index.html` in a modern browser.
+2. Choose a song from the Songbook sidebar, or create one with **+ New song**. On mobile, open the sidebar using the menu button.
+3. Select **Edit** to change metadata, sections, chords and arrangement.
+4. Select **View** to read the compact chart. Optionally enable **Arrangement** to hide chords.
+5. Export the current song, export selected songs from the sidebar, or back up the editable songbook as JSON.
 
-No installation, server, package manager or build step is required. The application is a single HTML file containing HTML, CSS and JavaScript. iReal Pro must be installed separately to import its charts.
+The core editor is a single HTML file with embedded CSS and JavaScript. No installation, package manager, backend or build step is required. Online features require network access; iReal Pro must be installed separately for native chart imports.
 
-## Features
+## Features at a glance
 
-- Undo and redo songbook edits using toolbar buttons or keyboard shortcuts (Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z; Ctrl+Y also supported). History is limited to 100 undo steps and lasts for the current page session.
+- Multi-song songbook with ordering and individual selection for combined exports.
+- Read-only View mode, Edit mode and optional arrangement-only performance view.
+- Named, reusable chord definitions; editable bars; independent section variations.
+- Nested groups, section and group repeats, explicit Coda marking and compact repeat-aware charts.
+- Drag-and-drop section movement, grouping controls, ordering arrows and session undo/redo.
+- Light, dark and system appearance; responsive mobile sidebar.
+- Single-song and combined PDF printing, direct native iReal Pro import, JSON backup and import.
+- Read-only import of public GitHub backups, shareable songbook URLs and optional URL shortening.
+- Automatic local saving, legacy backup migration, default template restoration and hosted update checks.
+- Optional, consent-based usage analytics on the hosted application.
 
-- Multiple songs in a single songbook, with selectable export membership and ordering.
-- Song title, artist, composer, key, style, tempo (BPM), meter and bars per row.
-- Editable chord grids and reusable named sections.
-- Explicit repeat counts for individual sections and groups.
-- Drag-and-drop reordering and movement arrows that are disabled at list boundaries.
-- Custom dropdown menus and section creation dialogs.
-- Independent section variations with visual highlighting and a revert option.
-- Compact and expanded printable charts, combined songbook PDFs, iReal Pro import HTML and JSON backups.
+## View and performance modes
 
-## Editing a song
+**View** is the default and displays the compact chord chart without editing controls. Named groups remain visible even when played once. Repeated sections appear once with their total play count; adjacent identical section occurrences can be consolidated. Nested group repeats remain nested.
 
-### Sections and chords
+**Arrangement** is available in View mode and is off by default. It hides chord grids, reduces vertical spacing and retains group names, section names, bar counts, repeat counts, Coda labels and song metadata. The preference applies across songs during the current page session and resets on reload. It does not affect exports or backups.
 
-Click **+ New section** to enter a name and bar count. Use the section-description dropdown to select an existing name. To reuse a chord progression, select its definition in the reuse dropdown and click **+ Reuse section**.
+**Edit** exposes song metadata and arrangement controls. The colour scheme distinguishes blue groups, green sections and amber Coda markings or independent section edits. Light and dark themes adapt the colours. Use the appearance menu to select Light, Dark or System.
 
-Enter chords directly into each numbered bar. Examples below are generic notation examples, not a song transcription.
+## Editing songs
+
+### Metadata and chord definitions
+
+Edit title, artist, composer, key, style, tempo (BPM), meter and bars per row. Supported meters are 4/4, 3/4, 2/4, 6/8, 5/4, 7/8 and 12/8; row widths are 2, 3, 4, 6 or 8 bars.
+
+Click **+ New section** to choose a name and bar count, or **+ Reuse section** to insert an existing definition. The section dropdown changes the referenced definition, not just its label. The occurrence retains its position and repeat count.
+
+Each numbered input is one bar. Generic notation examples:
 
 | Input | Meaning |
 | --- | --- |
-| `Am7` | One chord in a bar |
-| `Am7 D7` | Two chord changes in a bar |
+| `Am7` | One chord |
+| `Am7 D7` | Multiple chords in a bar |
 | `C/E` | Slash chord |
-| `F#m7b5` | Half-diminished chord notation |
+| `F#m7b5` | Half-diminished chord |
 | `NC` | No chord |
 
-Separate multiple chords within a bar with spaces. Each input field represents one bar. Precise beat or offbeat positions cannot currently be specified.
+Separate chords with spaces. Precise beat and offbeat positions are not supported. The Bars control accepts 1–256 bars; reducing it removes trailing bars. Shared definition edits affect every referencing occurrence.
 
-The **Bars** control accepts 1–256 bars. Increasing the count adds empty bars; reducing it permanently removes trailing bars, including their chords. Changes to a shared definition affect all sections referencing it.
+### Repeats and groups
 
-### Repeats
+**Plays** means total passes, not additional repeats. For example, four bars with Plays set to 4 represent 16 played bars. The UI normally offers 1–8 passes.
 
-Use the **Plays** dropdown directly on a section or group:
+1. In Edit mode, select two or more consecutive items using their selection controls.
+2. Choose **Create group**, enter a name and set total plays.
+3. Each child retains its own repeats. Groups may contain nested groups.
+4. Use **Add section** to insert a new child, and drag individual sections into groups or between levels. Moving a section across a repeated group boundary changes its playback count.
 
-- **Once**: one pass, no repeat.
-- **2 ×**: two total passes.
-- **3 ×**: three total passes, and so on (normally up to eight).
+Arrow buttons reorder items within their current list. Whole groups can be reordered within their current list; cross-level group moves are restricted. **Ungroup** dissolves a single-pass group; a repeated group becomes an ungrouped repeat range so its playback is preserved. Use **Restore group** to restore it or **Remove group repeat** to release the children without the outer repeat. Undo is available for these changes.
 
-For a 16-bar section with two plays, the editor stores 16 bars and the playback arrangement contains 32 bars. No manual duplication is needed.
+### Independent section edits
 
-### Groups
+Choose **Edit section separately** when available to create a private definition for that occurrence. It is highlighted as **Edited separately**. Changes apply to every pass of that occurrence, but not to other occurrences using the original definition. **Revert to shared section** discards the variation after confirmation.
 
-1. Select the **Group** checkboxes on at least two consecutive top-level sections.
-2. Click **Group selected sections** and enter a group name.
-3. Set the group's **Plays** count in its header.
+### Coda
 
-A group repeats its complete sequence of children. Each child retains its own bar count and repeat control. Use **Add section** in the group header to create another child, or **Ungroup** to expand the group into individual section occurrences while retaining its total passes.
+Check **⊕ Coda** on an individual section to mark the start of the final ending. The designation is occurrence-specific, saved in JSON, and visible in the chart. The section name need not be Outro or Coda.
 
-Drag handles and arrow buttons move sections within their current group, or move top-level items (including entire groups) within the song. Cross-group dragging and grouping existing groups are not supported by the current UI.
+For the current iReal exporter, the supported explicit Coda structure is a repeated main group at the beginning of the song, followed immediately by the marked ending section. Mark only that first ending section; subsequent sections also belong to the ending. The main form uses player-level repeats, while the ending has its own section repeats. Unsupported marker placements result in an export error.
 
-### Shared sections and variations
+Older backups without explicit Coda flags can still use automatic detection for a repeated main group with internal repeats followed by sections named Outro, Coda or Tag (case insensitive). Explicit flags take precedence.
 
-By default, reused sections share the same chord data. To make a particular arrangement item independent:
+### Undo and redo
 
-1. Click **Edit section separately** (when available).
-2. Edit the independent chord grid or bar count.
-3. The section is highlighted and marked **Edited separately**.
-4. To discard the variation, click **Revert to shared section** and confirm.
-
-A separate edit applies to every pass of that particular arrangement item. To vary just one pass of a repeated group, ungroup it first, then edit the relevant occurrence separately. The original shared definition is retained when creating a variation.
-
-## Default songbook
-
-The current template includes the user's supplied arrangement of *Ashes to Ashes* (David Bowie), in A-flat, 4/4, at 120 BPM.
-
-| Arrangement item | Bars per pass | Plays |
-| --- | ---: | ---: |
-| Section A (group) | 66 | 2 |
-| ↳ Head | 32 | 1 per group pass |
-| ↳ Verse | 8 | 1 per group pass |
-| ↳ Pre-chorus | 8 | 1 per group pass |
-| ↳ Chorus | 18 | 1 per group pass |
-| Outro | 16 | 2 |
-
-The arrangement contains **82 compact written bars** and **164 played bars**. The Outro has its own 16-bar definition, independent of Head. The supplied metadata and chords are editable; they have not been independently verified against the recording.
+Use the Edit toolbar or Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y also supported). History retains up to 100 undo steps for the current page session, not across reloads. Back up important edits.
 
 ## Exporting
 
 ### PDF
 
 - **PDF · current song** prints the active song.
-- **PDF · selected songs** prints all songs checked as **Include in book**, in sidebar order.
-- Choose **Save as PDF** in the browser print dialog. Each song starts on a new page; longer songs may span pages.
-- Charts include song title, artist, key, meter and tempo when specified.
-- Compact charts use repeat blocks. Click **Use expanded PDF** to write every pass in sequence; **Enable compact charts** restores the compact view.
+- **PDF · selected songs** prints checked songs in sidebar order.
+- Choose Save as PDF in the browser print dialog. Each song begins on a new page; longer charts can span pages.
+- Compact PDF charts retain group hierarchy, section repeats, Coda labels and metadata. In Edit mode, **Use expanded PDF** writes out all passes; **Enable compact charts** restores compact PDF output.
+- Arrangement-only mode does not change PDF output. Printed charts use monochrome-friendly styling.
 
-### iReal Pro (formerly iReal b)
+### iReal Pro
 
-1. Set the song key and fill every bar (use `NC` for no chord).
-2. Click **iReal Pro · current** or **iReal Pro · selected**.
-3. Open the downloaded `ireal-import.html` on a device with iReal Pro installed.
-4. Follow the individual import link or **Import all charts**.
+1. Set the key and fill every bar (use NC for no chord).
+2. Choose **iReal Pro · current** or **iReal Pro · selected songs**.
+3. Allow the browser to open iReal Pro if prompted. No intermediate HTML download is required.
+4. Verify imported notation, tempo, repeat counts and playback in iReal Pro.
 
-The exported HTML contains `irealbook://` links using the open exchange protocol, not native `irealb://` encoding. The browser must have a registered application handler for the link. If it reports that no handler is registered, install iReal Pro on that device and try again.
+The exporter generates native `irealb://` URLs with song metadata, chord notation, tempo and player repeat count. It supports up to four chord symbols per bar and converts common chord spellings. It consolidates identical consecutive sections and tries a denser row layout if the initial layout exceeds 12 systems of 16 cells. Charts that still exceed the limit produce an error instead of being split.
 
-The exporter uses compact notation regardless of the PDF setting. It converts common chord spellings, supports up to four chord symbols per bar, and attempts to fit each chart into a maximum of 12 systems. If a chart cannot fit, it reports an error rather than splitting a song. Inner section repeats are written out inside repeated groups to avoid nested repeat notation. Tempo is included in PDFs but is not passed in the current iReal export payload. Import rendering, section label placement and playback repeat counts should be verified in iReal Pro itself; end-to-end compatibility has not been established.
+Nested repeat blocks are not emitted directly. Where necessary, the outer repeat is written out while retaining inner repeats. For eligible Coda arrangements, the exporter instead attempts to represent the main form using player-level repeats and the ending with a Coda marker.
 
-## Saving, backups and migration
+If the browser remains visible and focused after approximately 2.5 seconds, or the launch throws an exception, a help dialog offers **Get iReal Pro**, **Try again** and **Close**. This is a heuristic, not a reliable application-installation check; browser behaviour varies.
 
-The application automatically saves to browser local storage under `chordstudio-v1`. Storage is local to the browser/profile and may vary by local file URL; there is no cloud sync.
+## Saving, backup and sharing
 
-- **Backup JSON** downloads `chord-studio.json` with the full editable songbook.
-- **Import JSON** loads a backup and replaces the current songbook after confirmation.
-- Back up before switching HTML versions, browsers or devices, and before clearing browser data.
-- Previously saved songs take precedence over the embedded default template.
-- Legacy flat arrangements are converted into explicit repeat items and groups. For the bundled song, a first group named `Main group` is renamed `Section A`.
+Local saving uses browser localStorage (`chordstudio-v2`); data is isolated by browser profile and origin. The app migrates legacy `chordstudio-v1` data. JSON backups use schema version 2, with support for older formats. There is no automatic cloud synchronisation.
+
+### Local and GitHub import
+
+- **Backup JSON** downloads the complete editable songbook.
+- **Import JSON** reads a local backup.
+- **Import from GitHub** accepts public HTTPS GitHub file URLs (with /blob/) or raw.githubusercontent.com URLs. This is read-only; the app does not upload or modify repositories.
+- For a non-empty local songbook, ordinary imports offer Merge or Replace. Merge skips matching IDs with identical content; changed songs with matching IDs become separate imported copies. Replace overwrites the songbook. An empty songbook imports directly.
+- Imports validate the schema and arrangement before changing local data. The local file limit is 10 MB; remote imports also have a size limit.
+
+### Shared links
+
+Use **Share songbook link** to generate a URL pointing to a public GitHub JSON backup. This shares the remote file, not local unsaved edits. The default source is [songbooks/songbook.json](songbooks/songbook.json).
+
+**Important:** Opening a shared songbook link automatically replaces the recipient's local songbook after successful validation, without a merge/replace prompt. Back up local work first. The replacement can be undone during that page session in Edit mode.
+
+The repository's short built-in link is [`?s=~songbook`](https://farhanrahman.github.io/chord_studio/?s=~songbook). It loads the latest available remote backup when opened; it is not a pinned historical snapshot. The full link uses a URL-encoded public GitHub source in the `songbook` query parameter.
+
+Optional **Shorten URL** uses is.gd or v.gd. It sends the public sharing URL to the chosen third-party service. If shortening fails, copy the full URL instead. Only publish material you have permission to share.
+
+### Default template and updates
+
+A new installation starts with the bundled editable Ashes to Ashes template. The shared repository songbook is separate from this embedded template. Existing local edits are retained; unmodified older templates may be upgraded. Empty songbooks remain empty.
+
+**Restore default template** replaces the entire songbook with the bundled template after confirmation. This is undoable in the current session.
+
+The hosted app displays its build number in the sidebar and checks for updates on load, when returning to the page or reconnecting, and roughly every two minutes while visible. **Check for updates** triggers a manual check. When a different build is detected, **Save & reload** verifies local storage before reloading with a versioned URL; **Later** dismisses the offer. Undo history does not survive a reload. Update checks are not available for local file URLs.
+
+## Privacy
+
+Songbook editing and storage are local. Public GitHub import contacts GitHub, optional link shortening contacts the selected provider, and hosted update checks fetch the application HTML.
+
+Optional Umami Cloud analytics run only on the hosted app after consent. The application sends page/feature usage and basic browser context, not song titles, chord progressions or backup contents. Accept or reject at first launch, or change the choice via **Analytics preferences**. See [Umami privacy policy](https://umami.is/privacy).
 
 ## Technical overview
 
-The app has no external runtime dependencies. Its data model uses:
-
 | Field | Purpose |
 | --- | --- |
-| `defs` | Named chord definitions, each with an ID and array of bar strings |
-| `tree` | Ordered arrangement of section nodes and group nodes |
-| `ref` | Section node's reference to a chord definition |
-| `repeat` | Total passes for a section or group |
-| `children` | Ordered child sections of a group |
-| `originalRef` | Original shared definition for a separately edited section |
-| `order` | Expanded flat arrangement maintained for legacy compatibility |
-| `compact` | Whether PDF output uses compact repeat blocks |
+| `schemaVersion`, `templateVersion` | Backup format and bundled template versions |
+| `songs` | Songbook entries and metadata |
+| `defs` | Chord definitions with IDs, names and bar strings |
+| `tree` | Ordered nested arrangement |
+| `ref` | Reference to a chord definition |
+| `repeat` | Total plays of a section or group |
+| `children` | Group children |
+| `coda` | Explicit ending marker on a section occurrence |
+| `originalRef` | Original definition for independent edits |
+| `detached` | Ungrouped repeat range |
+| `order` | Expanded arrangement for compatibility |
+| `compact` | Compact versus expanded PDF setting |
 
-The main functions are `normalize()` (legacy migration), `expand()` (playback arrangement), `compactPlan()` (repeat-aware output), `render()` (editor), `chart()` (printable chart), `irealMusic()` and `exportIreal()` (iReal exchange), and `save()` (local persistence).
+Key functions: `normalize()`, `expand()`, `displayPlan()`, `chart()`, `render()`, `irealCompactPlan()`, `irealForm()`, `packIrealRows()`, `irealMusic()`, `exportIreal()`, `launchIreal()`, `validateImport()`, `mergeImported()`, `save()` and `checkAppUpdate()`.
 
 ## Known limitations
 
-- No cloud storage, collaborative editing, undo history or automatic recovery of deleted bars.
-- No dedicated beat-level timing, first/second endings, D.S. or Coda controls.
-- No native `irealb://` export or tempo transfer to iReal Pro.
-- Long or dense charts may exceed the iReal exporter layout limit.
-- Live browser interactions, print rendering and iReal Pro playback require manual verification.
+- No server-side storage, accounts, live collaboration or persistent undo history.
+- No precise beat-position editor, arbitrary D.S./D.C. or first/second-ending controls.
+- iReal export has finite chart capacity and restricted nested repeat/Coda handling.
+- External protocol launch detection is browser-dependent.
+- GitHub imports require public files; URL shortening depends on third-party availability.
+- Live browser interactions, print layouts and actual iReal Pro import/playback require manual verification. The supplied song arrangements have not been independently verified against recordings.
 
 ## Project files
 
-- `chord-studio-section-a.html` — current standalone application.
-- `README.md` — this documentation.
-- `chord-studio.json` — editable songbook backup generated by the app (when exported).
-- `ireal-import.html` — iReal import document generated by the app (when exported).
+- [index.html](index.html) — standalone application, hosted through GitHub Pages.
+- [README.md](README.md) — documentation.
+- [songbooks/songbook.json](songbooks/songbook.json) — shared editable songbook backup.
+- `chord-studio.json` — locally generated backup when exported.
 
-No software license has been specified.
+No software license is specified in this documentation.
