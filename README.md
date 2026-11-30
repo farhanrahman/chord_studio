@@ -4,7 +4,7 @@ A lightweight, browser-based chord chart editor, songbook manager and performanc
 
 **[Open Chord Studio](https://farhanrahman.github.io/chord_studio/)** · [Shared songbook](https://farhanrahman.github.io/chord_studio/?s=~songbook) (replaces local songs on import)
 
-Documented application build: `2026.11.30.1`.
+Documented application build: `2026.11.30.2`.
 
 ## Getting started
 
@@ -60,11 +60,11 @@ Separate chords with spaces. Precise beat and offbeat positions are not supporte
 
 ### Transpose a song
 
-Use **Transpose** in View or Edit mode. Set a valid starting key in Edit mode if necessary, then select a target key in the dialog. The interval is shown in semitones. **Apply transpose** changes the saved song key and all chord definitions, including private variations and occurrence-level bar overrides.
+Tap the interactive **Key** card in View mode, or **Change key / transpose** in Edit mode. Set a valid starting key in Edit mode if necessary, then select a target key using the custom key-tile picker. The interval is shown in semitones. **Apply transpose** changes the saved song key and all chord definitions, including private variations and occurrence-level bar overrides.
 
 Major/minor tonality, chord suffixes and slash bass notes are preserved; notes are respelled using sharps or flats according to the target key. No-chord and recognised repeat placeholders are left alone. Shared definitions are transposed once, and group structure, repeats and Coda markers are unchanged. Unrecognised chord tokens can block transposition before any changes are applied.
 
-The operation is undoable in the current session. PDF, iReal Pro and JSON exports reflect the new key. Editing the key metadata directly does not transpose chords; use the Transpose control for that operation.
+The operation is undoable in the current session. PDF, iReal Pro and JSON exports reflect the new key. Editing the key metadata directly does not transpose chords; use the interactive Key card or Change key / transpose control for that operation.
 
 ### Repeats and groups
 
