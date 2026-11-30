@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 2,
+  "templateVersion": 2,
+  "songs": [
+    {
+      "id": "ut62gkjqln",
+      "title": "Ashes to Ashes",
+      "artist": "David Bowie",
+      "composer": "Bowie David",
+      "key": "Ab",
+      "style": "Pop",
+      "meter": "44",
+      "cols": 4,
+      "selected": true,
+      "defs": [
+        {
+          "id": "4d4ved7ws1d",
+          "name": "Head",
+          "bars": [
+            "Bbm",
+            "Ab",
+            "Ebm",
+            "Bbm"
+          ]
+        },
+        {
+          "id": "ahar15ylo5f",
+          "name": "Verse",
+          "bars": [
+            "Ab Absu4",
+            "Ab Absus4",
+            "Fm7",
+            "Fm7",
+            "Db",
+            "Db",
+            "Eb",
+            "Eb"
+          ]
+        },
+        {
+          "id": "s8naobrkgv",
+          "name": "Pre-chorus",
+          "bars": [
+            "Gb",
+            "Gb",
+            "Db",
+            "Fm7",
+            "Gb",
+            "Gb",
+            "Ab",
+            "Adim"
+          ]
+        },
+        {
+          "id": "v62q07r96ga",
+          "name": "Chorus",
+          "bars": [
+            "Bb",
+            "Bb",
+            "F",
+            "F",
+            "Ab",
+            "Ab",
+            "Eb",
+            "Eb",
+            "Gb",
+            "Gb",
+            "Db",
+            "Fm7",
+            "Gb",
+            "Ab",
+            "Db",
+            "Bbmin11",
+            "Gb",
+            "Ab"
+          ]
+        },
+        {
+          "id": "wh3zmv78cj",
+          "name": "Outro",
+          "bars": [
+            "Bbm",
+            "Ab",
+            "Ebm",
+            "Bbm"
+          ]
+        }
+      ],
+      "tempo": "120",
+      "tree": [
+        {
+          "id": "default-section-a",
+          "name": "Section A",
+          "repeat": 2,
+          "children": [
+            {
+              "id": "4zjo81ly04o",
+              "ref": "4d4ved7ws1d",
+              "label": "Head",
+              "repeat": 4
+            },
+            {
+              "id": "28pybf4khfc",
+              "ref": "ahar15ylo5f",
+              "label": "",
+              "repeat": 1
+            },
+            {
+              "id": "1o0hvv3h1w",
+              "ref": "s8naobrkgv",
+              "label": "",
+              "repeat": 1
+            },
+            {
+              "id": "cwk87o1kut7",
+              "ref": "v62q07r96ga",
+              "label": "",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro",
+          "repeat": 8,
+          "coda": true
+        }
+      ],
+      "order": [
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "28pybf4khfc",
+          "ref": "ahar15ylo5f",
+          "label": ""
+        },
+        {
+          "id": "1o0hvv3h1w",
+          "ref": "s8naobrkgv",
+          "label": ""
+        },
+        {
+          "id": "cwk87o1kut7",
+          "ref": "v62q07r96ga",
+          "label": ""
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
+          "id": "28pybf4khfc",
+          "ref": "ahar15ylo5f",
+          "label": ""
+        },
+        {
+          "id": "1o0hvv3h1w",
+          "ref": "s8naobrkgv",
+          "label": ""
+        },
+        {
+          "id": "cwk87o1kut7",
+          "ref": "v62q07r96ga",
+          "label": ""
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        },
+        {
+          "id": "d7p89cggzhk",
+          "ref": "wh3zmv78cj",
+          "label": "Outro"
+        }
+      ],
+      "templateState": {
+        "version": 1,
+        "baseline": "{\"artist\":\"David Bowie\",\"cols\":4,\"composer\":\"Bowie David\",\"defs\":[{\"bars\":[\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\"],\"id\":\"4d4ved7ws1d\",\"name\":\"Head\"},{\"bars\":[\"Ab Absu4\",\"Ab Absus4\",\"Fm7\",\"Fm7\",\"Db\",\"Db\",\"Eb\",\"Eb\"],\"id\":\"ahar15ylo5f\",\"name\":\"Verse\"},{\"bars\":[\"Gb\",\"Gb\",\"Db\",\"Fm7\",\"Gb\",\"Gb\",\"Ab\",\"Adim\"],\"id\":\"s8naobrkgv\",\"name\":\"Pre-chorus\"},{\"bars\":[\"Bb\",\"Bb\",\"F\",\"F\",\"Ab\",\"Ab\",\"Eb\",\"Eb\",\"Gb\",\"Gb\",\"Db\",\"Fm7\",\"Gb\",\"Ab\",\"Db\",\"Bbmin11\",\"Gb\",\"Ab\"],\"id\":\"v62q07r96ga\",\"name\":\"Chorus\"},{\"bars\":[\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\",\"Ab\",\"Ebm\",\"Bbm\"],\"id\":\"wh3zmv78cj\",\"name\":\"Outro\"}],\"id\":\"ut62gkjqln\",\"key\":\"Ab\",\"meter\":\"44\",\"style\":\"Pop\",\"tempo\":\"120\",\"title\":\"Ashes to Ashes\",\"tree\":[{\"children\":[{\"id\":\"4zjo81ly04o\",\"label\":\"Head\",\"ref\":\"4d4ved7ws1d\",\"repeat\":1},{\"id\":\"28pybf4khfc\",\"label\":\"\",\"ref\":\"ahar15ylo5f\",\"repeat\":1},{\"id\":\"1o0hvv3h1w\",\"label\":\"\",\"ref\":\"s8naobrkgv\",\"repeat\":1},{\"id\":\"cwk87o1kut7\",\"label\":\"\",\"ref\":\"v62q07r96ga\",\"repeat\":1}],\"id\":\"default-section-a\",\"name\":\"Section A\",\"repeat\":2},{\"id\":\"d7p89cggzhk\",\"label\":\"Outro\",\"ref\":\"wh3zmv78cj\",\"repeat\":2}]}",
+        "isModified": true
+      }
+    }
+  ]
+}
