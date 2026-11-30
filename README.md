@@ -4,7 +4,7 @@ A lightweight, browser-based chord chart editor, songbook manager and performanc
 
 **[Open Chord Studio](https://farhanrahman.github.io/chord_studio/)** · [Shared songbook](https://farhanrahman.github.io/chord_studio/?s=~songbook) (replaces local songs on import)
 
-Documented application build: `2026.11.29.15`.
+Documented application build: `2026.11.30.1`.
 
 ## Getting started
 
@@ -21,6 +21,7 @@ The core editor is a single HTML file with embedded CSS and JavaScript. No insta
 - Multi-song songbook with ordering and individual selection for combined exports.
 - Read-only View mode, Edit mode and optional arrangement-only performance view.
 - Named, reusable chord definitions; editable bars; independent section variations.
+- Song-wide key transposition, including chord extensions and slash bass notes.
 - Nested groups, section and group repeats, explicit Coda marking and compact repeat-aware charts.
 - Drag-and-drop section movement, grouping controls, ordering arrows and session undo/redo.
 - Light, dark and system appearance; responsive mobile sidebar.
@@ -56,6 +57,14 @@ Each numbered input is one bar. Generic notation examples:
 | `NC` | No chord |
 
 Separate chords with spaces. Precise beat and offbeat positions are not supported. The Bars control accepts 1–256 bars; reducing it removes trailing bars. Shared definition edits affect every referencing occurrence.
+
+### Transpose a song
+
+Use **Transpose** in View or Edit mode. Set a valid starting key in Edit mode if necessary, then select a target key in the dialog. The interval is shown in semitones. **Apply transpose** changes the saved song key and all chord definitions, including private variations and occurrence-level bar overrides.
+
+Major/minor tonality, chord suffixes and slash bass notes are preserved; notes are respelled using sharps or flats according to the target key. No-chord and recognised repeat placeholders are left alone. Shared definitions are transposed once, and group structure, repeats and Coda markers are unchanged. Unrecognised chord tokens can block transposition before any changes are applied.
+
+The operation is undoable in the current session. PDF, iReal Pro and JSON exports reflect the new key. Editing the key metadata directly does not transpose chords; use the Transpose control for that operation.
 
 ### Repeats and groups
 
@@ -160,7 +169,7 @@ Optional Umami Cloud analytics run only on the hosted app after consent. The app
 | `order` | Expanded arrangement for compatibility |
 | `compact` | Compact versus expanded PDF setting |
 
-Key functions: `normalize()`, `expand()`, `displayPlan()`, `chart()`, `render()`, `irealCompactPlan()`, `irealForm()`, `packIrealRows()`, `irealMusic()`, `exportIreal()`, `launchIreal()`, `validateImport()`, `mergeImported()`, `save()` and `checkAppUpdate()`.
+Key functions: `transposeSong()`, `transposeBar()`, `parseSongKey()`, `normalize()`, `expand()`, `displayPlan()`, `chart()`, `render()`, `irealCompactPlan()`, `irealForm()`, `packIrealRows()`, `irealMusic()`, `exportIreal()`, `launchIreal()`, `validateImport()`, `mergeImported()`, `save()` and `checkAppUpdate()`.
 
 ## Known limitations
 
