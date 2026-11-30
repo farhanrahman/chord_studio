@@ -19,14 +19,14 @@
           "bars": [
             "Bbm",
             "Ab",
-            "Ebm",
-            "Bbm"
+            "Ebm"
           ]
         },
         {
           "id": "ahar15ylo5f",
           "name": "Verse",
           "bars": [
+            "Bbm",
             "Ab Absu4",
             "Ab Absus4",
             "Fm7",
@@ -81,8 +81,7 @@
           "bars": [
             "Bbm",
             "Ab",
-            "Ebm",
-            "Bbm"
+            "Ebm"
           ]
         }
       ],
@@ -97,7 +96,7 @@
               "id": "4zjo81ly04o",
               "ref": "4d4ved7ws1d",
               "label": "Head",
-              "repeat": 4
+              "repeat": 5
             },
             {
               "id": "28pybf4khfc",
@@ -149,6 +148,11 @@
           "label": "Head"
         },
         {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
+        },
+        {
           "id": "28pybf4khfc",
           "ref": "ahar15ylo5f",
           "label": ""
@@ -162,6 +166,11 @@
           "id": "cwk87o1kut7",
           "ref": "v62q07r96ga",
           "label": ""
+        },
+        {
+          "id": "4zjo81ly04o",
+          "ref": "4d4ved7ws1d",
+          "label": "Head"
         },
         {
           "id": "4zjo81ly04o",
