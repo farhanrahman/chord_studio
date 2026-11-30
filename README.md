@@ -4,7 +4,7 @@ A lightweight, browser-based chord chart editor, songbook manager and performanc
 
 **[Open Chord Studio](https://farhanrahman.github.io/chord_studio/)** · [Shared songbook](https://farhanrahman.github.io/chord_studio/?s=~songbook) (replaces local songs on import)
 
-Documented application build: `2026.11.30.8`.
+Documented application build: `2026.11.30.19`.
 
 ## Getting started
 
@@ -26,7 +26,7 @@ The core editor is a single HTML file with embedded CSS and JavaScript. No insta
 - Drag-and-drop section movement, grouping controls, ordering arrows and session undo/redo.
 - Light, dark and system appearance; responsive mobile sidebar.
 - Single-song and combined PDF printing, direct native iReal Pro import, JSON backup and import.
-- Read-only import of public GitHub backups, shareable songbook URLs and optional URL shortening.
+- Read-only import of public HTTPS JSON backups, shareable songbook URLs and optional URL shortening.
 - Automatic local saving, legacy backup migration, original-song and songbook resets, repository-backed default loading and hosted update checks.
 - Optional, consent-based usage analytics on the hosted application.
 
@@ -34,7 +34,7 @@ The core editor is a single HTML file with embedded CSS and JavaScript. No insta
 
 **View** is the default and displays the compact chord chart without editing controls. Named groups remain visible even when played once. Repeated sections appear once with their total play count; adjacent identical section occurrences can be consolidated. Nested group repeats remain nested.
 
-**Arrangement** is available in View mode and is off by default. It hides chord grids, reduces vertical spacing and retains group names, section names, bar counts, repeat counts, Coda labels and song metadata. The preference applies across songs during the current page session and resets on reload. It does not affect exports or backups.
+**Arrangement View** in the top navigation is available in View mode and is off by default. It hides chord grids, reduces vertical spacing and retains group names, section names, bar counts, repeat counts, Coda labels and song metadata. The preference applies across songs during the current page session and resets on reload. It does not affect exports or backups.
 
 **Edit** exposes song metadata and arrangement controls. The colour scheme distinguishes blue groups, green sections and amber Coda markings or independent section edits. Light and dark themes adapt the colours. Use the appearance menu to select Light, Dark or System.
 
@@ -120,35 +120,35 @@ A non-blocking launch notification offers **Didn't open?** for installation and 
 
 Local saving uses browser localStorage (`chordstudio-v2`); data is isolated by browser profile and origin. The app migrates legacy `chordstudio-v1` data. JSON backups use schema version 2, with support for older formats. There is no automatic cloud synchronisation.
 
-### Local and GitHub import
+### Local and URL import
 
 - **Backup JSON** downloads the complete editable songbook.
-- **Import JSON** reads a local backup.
-- **Import from GitHub** accepts public HTTPS GitHub file URLs (with /blob/) or raw.githubusercontent.com URLs. This is read-only; the app does not upload or modify repositories.
+- **Import songbook → JSON file** reads a local backup.
+- **Import songbook → From URL** accepts public HTTPS endpoints returning valid songbook JSON, including S3, other object storage and web servers. GitHub /blob/ links are automatically converted to raw links. The source must permit cross-origin browser requests (CORS). Imports are read-only and do not upload or modify the source.
 - For a non-empty local songbook, ordinary imports offer Merge or Replace. Merge skips matching IDs with identical content; changed songs with matching IDs become separate imported copies. Replace overwrites the songbook. An empty songbook imports directly.
 - Imports validate the schema and arrangement before changing local data. The local file limit is 10 MB; remote imports also have a size limit.
 
 ### Shared links
 
-Use **Share songbook link** to generate a URL pointing to a public GitHub JSON backup. This shares the remote file, not local unsaved edits. The default source is [songbooks/songbook.json](songbooks/songbook.json).
+Use **Share songbook link** to generate a URL pointing to a public HTTPS JSON backup. This shares the published remote file, not local edits. The current remote source is remembered locally and prefilled; local-file replacements or merged imports have no single remote source. Do not share private or signed URLs, and note that URL shortening sends the entire sharing URL, including source query parameters, to the selected provider.
 
 **Important:** Opening a shared songbook link automatically replaces the recipient's local songbook after successful validation, without a merge/replace prompt. Back up local work first. Replacement establishes a new original baseline and clears the undo/redo history.
 
-The repository's short built-in link is [`?s=~songbook`](https://farhanrahman.github.io/chord_studio/?s=~songbook). It loads the latest available remote backup when opened; it is not a pinned historical snapshot. The full link uses a URL-encoded public GitHub source in the `songbook` query parameter.
+The repository's short built-in link is [`?s=~songbook`](https://farhanrahman.github.io/chord_studio/?s=~songbook). It loads the latest available remote backup when opened; it is not a pinned historical snapshot. The full link uses a URL-encoded public HTTPS source in the `songbook` query parameter.
 
 Optional **Shorten URL** uses is.gd or v.gd. It sends the public sharing URL to the chosen third-party service. If shortening fails, copy the full URL instead. Only publish material you have permission to share.
 
 ### Repository songbooks
 
-The sidebar automatically discovers JSON files in the public repository's `songbooks/` directory on the main branch. Load opens the ordinary import flow; Copy link generates a sharing URL. Refresh to discover new files. If discovery fails, the application retains its known list (initially default.json and songbook.json).
+The sidebar dropdown automatically discovers JSON files in the public GitHub repository's `songbooks/` directory on the main branch. Load opens the ordinary import flow; Copy link generates a sharing URL. Refresh to discover new files. If discovery fails, the application retains its known list (initially default.json and songbook.json).
 
 ### Default songbook and resets
 
-On first use, when no current or legacy local songbook exists, the app fetches and validates [songbooks/default.json](songbooks/default.json). It contains the latest Ashes to Ashes arrangement copied from songbook.json. No chart template is embedded in index.html. A shared songbook URL takes precedence over first-run default loading. Saved local songbooks, including intentionally empty ones, remain unchanged on ordinary page loads. If the default cannot be fetched, the app displays an error and offers retry through Restore default songbook; existing data is not replaced by a failed request.
+On first use, when no current or legacy local songbook exists, the app fetches and validates [songbooks/default.json](songbooks/default.json). It contains the latest Ashes to Ashes arrangement copied from songbook.json. No chart template is embedded in index.html. A shared songbook URL takes precedence over first-run default loading. Saved local songbooks, including intentionally empty ones, remain unchanged on ordinary page loads. If the default cannot be fetched, the app displays an error and offers retry using the retry button; existing data is not replaced by a failed request.
 
 **Reset song** restores the current song from its stored original baseline and clears its undo/redo history while retaining other songs' history. **Reset original songbook** restores the stored baseline and clears all history. Imports that replace the book establish a new baseline; merged and newly created songs add their original states. The baseline is persisted locally.
 
-**Restore default songbook** fetches the latest default.json, replaces the current book after confirmation and successful validation, establishes a fresh baseline and clears all history. These resets are not undoable. Back up changes first.
+To load the latest default.json again, choose it from the Repository songbooks dropdown and replace the current book. Resets and replacement imports are not undoable. Back up changes first.
 
 ### Application updates
 
@@ -156,7 +156,7 @@ The hosted app displays its build number in the sidebar and checks for updates o
 
 ## Privacy
 
-Songbook editing and storage are local. Public GitHub import contacts GitHub, optional link shortening contacts the selected provider, and hosted update checks fetch the application HTML.
+Songbook editing and storage are local. Public URL import contacts the source host, repository discovery contacts GitHub, optional link shortening contacts the selected provider, and hosted update checks fetch the application HTML.
 
 Optional Umami Cloud analytics run only on the hosted app after consent. The application sends page/feature usage and basic browser context, not song titles, chord progressions or backup contents. Accept or reject at first launch, or change the choice via **Analytics preferences**. See [Umami privacy policy](https://umami.is/privacy).
 
@@ -185,7 +185,7 @@ Key functions: `transposeSong()`, `transposeBar()`, `parseSongKey()`, `normalize
 - No precise beat-position editor, arbitrary D.S./D.C. or first/second-ending controls.
 - iReal export has finite chart capacity and restricted nested repeat/Coda handling.
 - External protocol launch detection is browser-dependent.
-- GitHub imports require public files; URL shortening depends on third-party availability.
+- Remote imports require publicly accessible HTTPS files with CORS permission; URL shortening depends on third-party availability.
 - Live browser interactions, print layouts and actual iReal Pro import/playback require manual verification. The supplied song arrangements have not been independently verified against recordings.
 
 ## Project files
@@ -193,7 +193,7 @@ Key functions: `transposeSong()`, `transposeBar()`, `parseSongKey()`, `normalize
 - [index.html](index.html) — standalone application, hosted through GitHub Pages.
 - [README.md](README.md) — documentation.
 - [songbooks/songbook.json](songbooks/songbook.json) — shared editable songbook backup.
-- [songbooks/default.json](songbooks/default.json) — first-run and default-restore songbook.
+- [songbooks/default.json](songbooks/default.json) — first-run songbook.
 - `chord-studio.json` — locally generated backup when exported.
 
 No software license is specified in this documentation.
