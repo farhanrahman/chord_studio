@@ -533,7 +533,9 @@
           "name": "Outro Finish",
           "bars": [
             "Em D",
-            "C"
+            "D C A G",
+            "Em D",
+            "D NC"
           ]
         }
       ],
@@ -541,6 +543,16 @@
         {
           "id": "tnolcrw1wpi",
           "ref": "tdwrkbb8t9l",
+          "label": ""
+        },
+        {
+          "id": "dvi7qnhxq4f",
+          "ref": "vvjfnhxibt",
+          "label": ""
+        },
+        {
+          "id": "dvi7qnhxq4f",
+          "ref": "vvjfnhxibt",
           "label": ""
         },
         {
@@ -629,16 +641,6 @@
           "label": ""
         },
         {
-          "id": "vkz3f6klao",
-          "ref": "jg0cnb238i",
-          "label": ""
-        },
-        {
-          "id": "vkz3f6klao",
-          "ref": "jg0cnb238i",
-          "label": ""
-        },
-        {
           "id": "7nbbugo2foc",
           "ref": "god4kleegl",
           "label": ""
@@ -650,6 +652,12 @@
           "ref": "tdwrkbb8t9l",
           "label": "",
           "repeat": 1
+        },
+        {
+          "id": "dvi7qnhxq4f",
+          "ref": "vvjfnhxibt",
+          "label": "",
+          "repeat": 2
         },
         {
           "id": "7deyf52qdnf",
@@ -704,7 +712,7 @@
               "id": "vkz3f6klao",
               "ref": "jg0cnb238i",
               "label": "",
-              "repeat": 3
+              "repeat": 1
             },
             {
               "id": "7nbbugo2foc",
