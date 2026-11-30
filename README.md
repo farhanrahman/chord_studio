@@ -4,7 +4,7 @@ A lightweight, browser-based chord chart editor, songbook manager and performanc
 
 **[Open Chord Studio](https://farhanrahman.github.io/chord_studio/)** · [Shared songbook](https://farhanrahman.github.io/chord_studio/?s=~songbook) (replaces local songs on import)
 
-Documented application build: `2026.11.30.2`.
+Documented application build: `2026.11.30.8`.
 
 ## Getting started
 
@@ -27,7 +27,7 @@ The core editor is a single HTML file with embedded CSS and JavaScript. No insta
 - Light, dark and system appearance; responsive mobile sidebar.
 - Single-song and combined PDF printing, direct native iReal Pro import, JSON backup and import.
 - Read-only import of public GitHub backups, shareable songbook URLs and optional URL shortening.
-- Automatic local saving, legacy backup migration, default template restoration and hosted update checks.
+- Automatic local saving, legacy backup migration, original-song and songbook resets, repository-backed default loading and hosted update checks.
 - Optional, consent-based usage analytics on the hosted application.
 
 ## View and performance modes
@@ -44,7 +44,7 @@ The core editor is a single HTML file with embedded CSS and JavaScript. No insta
 
 Edit title, artist, composer, key, style, tempo (BPM), meter and bars per row. Supported meters are 4/4, 3/4, 2/4, 6/8, 5/4, 7/8 and 12/8; row widths are 2, 3, 4, 6 or 8 bars.
 
-Click **+ New section** to choose a name and bar count, or **+ Reuse section** to insert an existing definition. The section dropdown changes the referenced definition, not just its label. The occurrence retains its position and repeat count.
+Click **+ New section** to choose a name and bar count, or **+ Reuse section** to open a custom picker and insert an existing definition. The section dropdown changes the referenced definition, not just its label. The occurrence retains its position and repeat count. **Rename** changes the display name of an occurrence or renames the shared definition and linked occurrences; chords and repeats are preserved.
 
 Each numbered input is one bar. Generic notation examples:
 
@@ -64,7 +64,7 @@ Tap the interactive **Key** card in View mode, or **Change key / transpose** in 
 
 Major/minor tonality, chord suffixes and slash bass notes are preserved; notes are respelled using sharps or flats according to the target key. No-chord and recognised repeat placeholders are left alone. Shared definitions are transposed once, and group structure, repeats and Coda markers are unchanged. Unrecognised chord tokens can block transposition before any changes are applied.
 
-The operation is undoable in the current session. PDF, iReal Pro and JSON exports reflect the new key. Editing the key metadata directly does not transpose chords; use the interactive Key card or Change key / transpose control for that operation.
+The picker highlights the current key separately from the selected target. The operation is undoable in the current session. PDF, iReal Pro and JSON exports reflect the new key. Editing the key metadata directly does not transpose chords; use the interactive Key card or Change key / transpose control for that operation.
 
 ### Repeats and groups
 
@@ -114,7 +114,7 @@ The exporter generates native `irealb://` URLs with song metadata, chord notatio
 
 Nested repeat blocks are not emitted directly. Where necessary, the outer repeat is written out while retaining inner repeats. For eligible Coda arrangements, the exporter instead attempts to represent the main form using player-level repeats and the ending with a Coda marker.
 
-If the browser remains visible and focused after approximately 2.5 seconds, or the launch throws an exception, a help dialog offers **Get iReal Pro**, **Try again** and **Close**. This is a heuristic, not a reliable application-installation check; browser behaviour varies.
+A non-blocking launch notification offers **Didn't open?** for installation and retry assistance. An automatic error dialog appears only if requesting the launch throws an exception. The browser cannot reliably detect external application installation or successful launch.
 
 ## Saving, backup and sharing
 
@@ -132,17 +132,25 @@ Local saving uses browser localStorage (`chordstudio-v2`); data is isolated by b
 
 Use **Share songbook link** to generate a URL pointing to a public GitHub JSON backup. This shares the remote file, not local unsaved edits. The default source is [songbooks/songbook.json](songbooks/songbook.json).
 
-**Important:** Opening a shared songbook link automatically replaces the recipient's local songbook after successful validation, without a merge/replace prompt. Back up local work first. The replacement can be undone during that page session in Edit mode.
+**Important:** Opening a shared songbook link automatically replaces the recipient's local songbook after successful validation, without a merge/replace prompt. Back up local work first. Replacement establishes a new original baseline and clears the undo/redo history.
 
 The repository's short built-in link is [`?s=~songbook`](https://farhanrahman.github.io/chord_studio/?s=~songbook). It loads the latest available remote backup when opened; it is not a pinned historical snapshot. The full link uses a URL-encoded public GitHub source in the `songbook` query parameter.
 
 Optional **Shorten URL** uses is.gd or v.gd. It sends the public sharing URL to the chosen third-party service. If shortening fails, copy the full URL instead. Only publish material you have permission to share.
 
-### Default template and updates
+### Repository songbooks
 
-A new installation starts with the bundled editable Ashes to Ashes template. The shared repository songbook is separate from this embedded template. Existing local edits are retained; unmodified older templates may be upgraded. Empty songbooks remain empty.
+The sidebar automatically discovers JSON files in the public repository's `songbooks/` directory on the main branch. Load opens the ordinary import flow; Copy link generates a sharing URL. Refresh to discover new files. If discovery fails, the application retains its known list (initially default.json and songbook.json).
 
-**Restore default template** replaces the entire songbook with the bundled template after confirmation. This is undoable in the current session.
+### Default songbook and resets
+
+On first use, when no current or legacy local songbook exists, the app fetches and validates [songbooks/default.json](songbooks/default.json). It contains the latest Ashes to Ashes arrangement copied from songbook.json. No chart template is embedded in index.html. A shared songbook URL takes precedence over first-run default loading. Saved local songbooks, including intentionally empty ones, remain unchanged on ordinary page loads. If the default cannot be fetched, the app displays an error and offers retry through Restore default songbook; existing data is not replaced by a failed request.
+
+**Reset song** restores the current song from its stored original baseline and clears its undo/redo history while retaining other songs' history. **Reset original songbook** restores the stored baseline and clears all history. Imports that replace the book establish a new baseline; merged and newly created songs add their original states. The baseline is persisted locally.
+
+**Restore default songbook** fetches the latest default.json, replaces the current book after confirmation and successful validation, establishes a fresh baseline and clears all history. These resets are not undoable. Back up changes first.
+
+### Application updates
 
 The hosted app displays its build number in the sidebar and checks for updates on load, when returning to the page or reconnecting, and roughly every two minutes while visible. **Check for updates** triggers a manual check. When a different build is detected, **Save & reload** verifies local storage before reloading with a versioned URL; **Later** dismisses the offer. Undo history does not survive a reload. Update checks are not available for local file URLs.
 
@@ -156,7 +164,7 @@ Optional Umami Cloud analytics run only on the hosted app after consent. The app
 
 | Field | Purpose |
 | --- | --- |
-| `schemaVersion`, `templateVersion` | Backup format and bundled template versions |
+| `schemaVersion`, `templateVersion` | Backup format and legacy template compatibility metadata |
 | `songs` | Songbook entries and metadata |
 | `defs` | Chord definitions with IDs, names and bar strings |
 | `tree` | Ordered nested arrangement |
@@ -185,6 +193,7 @@ Key functions: `transposeSong()`, `transposeBar()`, `parseSongKey()`, `normalize
 - [index.html](index.html) — standalone application, hosted through GitHub Pages.
 - [README.md](README.md) — documentation.
 - [songbooks/songbook.json](songbooks/songbook.json) — shared editable songbook backup.
+- [songbooks/default.json](songbooks/default.json) — first-run and default-restore songbook.
 - `chord-studio.json` — locally generated backup when exported.
 
 No software license is specified in this documentation.
