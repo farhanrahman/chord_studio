@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "templateVersion": 2,
   "songs": [
     {
@@ -964,6 +964,249 @@
           "ref": "k2xl27cgez",
           "label": "",
           "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": "jmezfe0cma",
+      "title": "Maybe Tomorrow",
+      "artist": "Stereophonics",
+      "composer": "Jones Kelly",
+      "key": "Gmin",
+      "style": "Rock",
+      "meter": "44",
+      "tempo": "81",
+      "cols": 4,
+      "selected": true,
+      "defs": [
+        {
+          "id": "65qeyuy2yxm",
+          "name": "Intro",
+          "bars": [
+            "Ebmaj7",
+            "Cmin7",
+            "Gmin11",
+            "F"
+          ]
+        },
+        {
+          "id": "eh776321nq",
+          "name": "Verse",
+          "bars": [
+            "Ebmaj7",
+            "Cmin7",
+            "Gmin11",
+            "F"
+          ]
+        },
+        {
+          "id": "rvxj7uz1f3b",
+          "name": "Chorus",
+          "bars": [
+            "Ebmaj7",
+            "Cmin7",
+            "Gmin11",
+            "F"
+          ]
+        },
+        {
+          "id": "q6rzq0pwurq",
+          "name": "Bridge",
+          "bars": [
+            "Cmin11",
+            "D7",
+            "Gmin7",
+            "F"
+          ]
+        },
+        {
+          "id": "jesf9apsfp",
+          "name": "Bridge Cont",
+          "bars": [
+            "Gmin11",
+            "Gmin11",
+            "Gmin11",
+            "Gmin11",
+            "Ebmaj7",
+            "Cmin7",
+            "Gmin11",
+            "Gmin11"
+          ]
+        },
+        {
+          "id": "5f9ftl2bro",
+          "name": "Outro Quiet",
+          "bars": [
+            "Emaj7",
+            "Cmin7",
+            "Gmin11",
+            "F"
+          ]
+        }
+      ],
+      "order": [
+        {
+          "id": "51btfxnq2cb",
+          "ref": "65qeyuy2yxm",
+          "label": ""
+        },
+        {
+          "id": "51btfxnq2cb",
+          "ref": "65qeyuy2yxm",
+          "label": ""
+        },
+        {
+          "id": "9a9nc61k8i9",
+          "ref": "eh776321nq",
+          "label": ""
+        },
+        {
+          "id": "9a9nc61k8i9",
+          "ref": "eh776321nq",
+          "label": ""
+        },
+        {
+          "id": "ca3orel302q",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "ca3orel302q",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "9a9nc61k8i9",
+          "ref": "eh776321nq",
+          "label": ""
+        },
+        {
+          "id": "9a9nc61k8i9",
+          "ref": "eh776321nq",
+          "label": ""
+        },
+        {
+          "id": "ca3orel302q",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "ca3orel302q",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "knsz9d9w5lq",
+          "ref": "q6rzq0pwurq",
+          "label": ""
+        },
+        {
+          "id": "knsz9d9w5lq",
+          "ref": "q6rzq0pwurq",
+          "label": ""
+        },
+        {
+          "id": "20fibkcxe45",
+          "ref": "jesf9apsfp",
+          "label": ""
+        },
+        {
+          "id": "j9y6ao83pa",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "j9y6ao83pa",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "j9y6ao83pa",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "j9y6ao83pa",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "j9y6ao83pa",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "j9y6ao83pa",
+          "ref": "rvxj7uz1f3b",
+          "label": ""
+        },
+        {
+          "id": "inwt9jjll8k",
+          "ref": "5f9ftl2bro",
+          "label": "Outro"
+        },
+        {
+          "id": "inwt9jjll8k",
+          "ref": "5f9ftl2bro",
+          "label": "Outro"
+        }
+      ],
+      "tree": [
+        {
+          "id": "51btfxnq2cb",
+          "ref": "65qeyuy2yxm",
+          "label": "",
+          "repeat": 2
+        },
+        {
+          "id": "685ztqie4bd",
+          "name": "Section A",
+          "repeat": 2,
+          "children": [
+            {
+              "id": "9a9nc61k8i9",
+              "ref": "eh776321nq",
+              "label": "",
+              "repeat": 2
+            },
+            {
+              "id": "ca3orel302q",
+              "ref": "rvxj7uz1f3b",
+              "label": "",
+              "repeat": 2
+            }
+          ]
+        },
+        {
+          "id": "6t8cwf09ozb",
+          "name": "Bridge",
+          "repeat": 1,
+          "children": [
+            {
+              "id": "knsz9d9w5lq",
+              "ref": "q6rzq0pwurq",
+              "label": "",
+              "repeat": 2
+            },
+            {
+              "id": "20fibkcxe45",
+              "ref": "jesf9apsfp",
+              "label": "",
+              "repeat": 1
+            }
+          ]
+        },
+        {
+          "id": "j9y6ao83pa",
+          "ref": "rvxj7uz1f3b",
+          "label": "",
+          "repeat": 6
+        },
+        {
+          "id": "inwt9jjll8k",
+          "ref": "5f9ftl2bro",
+          "label": "Outro",
+          "repeat": 2
         }
       ]
     }
