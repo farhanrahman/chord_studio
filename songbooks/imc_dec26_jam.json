@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 5,
   "templateVersion": 2,
   "songs": [
     {
@@ -1207,6 +1207,251 @@
           "ref": "5f9ftl2bro",
           "label": "Outro",
           "repeat": 2
+        }
+      ]
+    },
+    {
+      "id": "b2jd4nnd8d7",
+      "title": "I Shot The Sheriff",
+      "artist": "Bob Marley & The Wailers",
+      "composer": "Marley Bob",
+      "key": "Gmin",
+      "style": "Reggae",
+      "meter": "44",
+      "tempo": "95",
+      "cols": 4,
+      "selected": true,
+      "defs": [
+        {
+          "id": "ejpab08opwk",
+          "name": "Chorus",
+          "bars": [
+            "Gmin",
+            "Cmin7",
+            "Gmin",
+            "Gmin"
+          ]
+        },
+        {
+          "id": "db4tjd4pvr",
+          "name": "Verse",
+          "bars": [
+            "Eb Dmin7",
+            "Gmin",
+            "Eb Dmin7",
+            "Gmin"
+          ]
+        },
+        {
+          "id": "5h9mobujlld",
+          "name": "Pre Chorus",
+          "bars": [
+            "Eb Dmin7",
+            "Gmin",
+            "Gmin",
+            "Cmin7",
+            "NC"
+          ],
+          "barMeters": {
+            "4": "24"
+          }
+        },
+        {
+          "id": "iu5w18i5tri",
+          "name": "Pre Chorus 3rd Pass",
+          "bars": [
+            "Eb Dmin7",
+            "Gmin",
+            "Gmin",
+            "Cmin7",
+            "NC",
+            "NC"
+          ]
+        }
+      ],
+      "order": [
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "agi796u5wg",
+          "ref": "5h9mobujlld",
+          "label": ""
+        },
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "agi796u5wg",
+          "ref": "5h9mobujlld",
+          "label": ""
+        },
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "mh5guz7fpc",
+          "ref": "iu5w18i5tri",
+          "label": ""
+        },
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "suh9pdwqmee",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "5fv1u4dj1ni",
+          "ref": "db4tjd4pvr",
+          "label": ""
+        },
+        {
+          "id": "agi796u5wg",
+          "ref": "5h9mobujlld",
+          "label": ""
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": ""
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": ""
+        }
+      ],
+      "tree": [
+        {
+          "id": "x8b7w6cxjb",
+          "name": "Section A",
+          "repeat": 4,
+          "children": [
+            {
+              "id": "suh9pdwqmee",
+              "ref": "ejpab08opwk",
+              "label": "",
+              "repeat": 2
+            },
+            {
+              "id": "5fv1u4dj1ni",
+              "ref": "db4tjd4pvr",
+              "label": "",
+              "repeat": 2
+            },
+            {
+              "id": "agi796u5wg",
+              "ref": "5h9mobujlld",
+              "label": "",
+              "repeat": 1,
+              "playOn": [
+                1,
+                2,
+                4
+              ]
+            },
+            {
+              "id": "mh5guz7fpc",
+              "ref": "iu5w18i5tri",
+              "label": "",
+              "repeat": 1,
+              "playOn": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ryoj5o2h94",
+          "ref": "ejpab08opwk",
+          "label": "",
+          "repeat": 7,
+          "coda": true
         }
       ]
     }
